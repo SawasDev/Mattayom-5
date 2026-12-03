@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M.5 Lesson</title>
+<style>
+:root{--bg:#e8eff6;--card:#fff;--ink:#12263a;--mut:#51647a;--acc:#1d6fe5;--hi:#ffcf33;--ok:#12805c;--bad:#c9304a;--line:#cfdbe8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1724;--card:#14253a;--ink:#eaf2fb;--mut:#9db2c8;--acc:#6db2ff;--hi:#ffd84d;--ok:#4fd1a1;--bad:#ff7a93;--line:#25405c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1724;--card:#14253a;--ink:#eaf2fb;--mut:#9db2c8;--acc:#6db2ff;--hi:#ffd84d;--ok:#4fd1a1;--bad:#ff7a93;--line:#25405c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:3px solid var(--hi);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px}
+header b{font-size:20px}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{padding:6px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+nav a.on{background:var(--ink);color:var(--card)}
+#pts{font-weight:700;background:var(--hi);color:#12263a;border-radius:99px;padding:2px 12px}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:34px;line-height:1.15;margin:8px 0}
+h2{font-size:26px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700}
+.g{background:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:7px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 14px;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}
+summary{font-weight:700;font-size:20px;cursor:pointer}
+.ex{display:flex;gap:8px;align-items:center;margin:6px 0}
+.line{min-height:54px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.bub{max-width:82%;padding:8px 14px;border-radius:16px;margin:6px 0;background:var(--bg)}
+.bub.me{margin-left:auto;background:var(--acc);color:#fff}
+.big{font-size:54px;line-height:1}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.hero{border-left:8px solid var(--hi)}
+.tag{display:inline-block;background:var(--hi);color:#12263a;border-radius:6px;padding:0 8px;font-weight:700;font-size:15px}
+.ta{width:100%;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px}.tm{flex:1;min-width:112px;text-align:center;border:3px solid var(--line);border-radius:12px;padding:6px;background:var(--card)}.tm.on{border-color:var(--hi);box-shadow:0 0 0 3px var(--hi)}.tm b{display:block}.tm .sc{font-size:32px;font-weight:800;display:block;line-height:1.1}.bgimg main{background:color-mix(in srgb,var(--bg) 86%,transparent);border-radius:14px}#md{position:fixed;inset:0;background:rgba(5,12,24,.78);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}#md[hidden]{display:none}
+#mc{background:var(--card);color:var(--ink);border:4px solid var(--hi);border-radius:20px;max-width:540px;width:100%;padding:20px;text-align:center;max-height:92vh;overflow:auto}
+.bx{font-size:68px;line-height:1;background:none;border:0;cursor:pointer;animation:wob 1.1s infinite}.pz{font-size:46px;font-weight:800;line-height:1.2;animation:pop .6s}
+@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) scale(1.08)}}@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.bx,.pz{animation:none}}</style></head><body>
+<header><b>🎓 Special Occasions</b><nav id="nav"></nav><span id="pts">⭐ 0</span></header>
+<main>
+<section id="learn">
+<h1>Can you invite, congratulate and celebrate in English?</h1>
+<p class="mut">M.5 · Special occasions · One lesson for all lesson plans. Meeting 1: Learn, Words, Sentences, Games, Listen. Meeting 2: Chat, Speak, Assess, Extra.</p>
+<div class="card hero"><div class="row"><div class="big" id="wi">🎉</div><div style="flex:1"><b>Invitation style: formality <span id="wp">5</span> / 10</b><input id="sl" type="range" min="0" max="10" value="5" aria-label="Formality level"><div id="ws"></div></div><button class="g" id="wsay">🔊</button></div></div>
+<div class="card"><b>By the end you can:</b><ul><li>invite people, and accept or decline politely</li><li>congratulate people and respond to congratulations</li><li>talk about graduations, achievements and future plans</li><li>choose formal or casual language for the occasion</li></ul></div>
+<div class="card"><b>Language tip</b><p><b>Inviting:</b> “Would you like to come to …?” (polite) · “We would be delighted if you could join us.” (formal)<br><b>Accepting:</b> “I’d love to!” · “Thank you, I’d be happy to attend.”<br><b>Declining:</b> “I’m afraid I can’t make it because …” (give a reason)<br><b>Congratulating:</b> “Congratulations <b>on</b> + noun / -ing”: “Congratulations on your graduation / on passing the exam!” Also: “Well done!” “I’m so proud of you.”<br><b>Responding:</b> “Thank you. That means a lot to me.”<br><b>Graduation:</b> “She <b>graduated from</b> high school and <b>is going to</b> study law.”</p></div>
+</section>
+
+<section id="words" hidden><h2>Vocabulary</h2><p class="mut">Tap a word to hear it and see the Thai meaning.</p><div class="row" id="wl"></div></section>
+<section id="sentences" hidden><h2>Five sentences, three scenarios</h2><p class="mut">Pick a scenario, then use the five frames.</p><div id="sp"></div></section>
+<section id="game1" hidden><h2>Game 1: Pick the right answer</h2><p class="mut">Group game: all teams answer. Show the answer, then choose which team got it right to give a mystery box.</p><div class="sb"></div><div id="g1"></div></section>
+<section id="game2" hidden><h2>Game 2: Build the sentence</h2><p class="mut">Group game: teams build the sentence in order and say it aloud. Check it, then choose which team got it right.</p><div class="sb"></div><div id="g2"></div></section>
+
+<section id="listen" hidden>
+<h2>Listen: A voicemail invitation</h2>
+<div class="card"><div class="row"><button class="b" id="lp">▶ Play</button><button class="g" id="ls">🐢 Slow</button><button class="g" id="lt">Transcript</button></div><p id="tx" class="mut" hidden></p></div>
+<div id="lq"></div>
+</section>
+
+<section id="speak" hidden>
+<h2>Speaking test practice</h2><p class="mut">Test format: with a partner, 2 minutes, one scenario card.</p>
+<div class="card hero"><b>Your own invitation</b><p class="mut">Add a photo of a past celebration or your invitation card. Then write your invitation or congratulation message.</p><input type="file" id="up" accept="image/*,video/*" aria-label="Upload a photo or video"><div id="pv"></div><textarea id="my" rows="3" placeholder="Write your message here…" style="width:100%;font:inherit;margin-top:8px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px"></textarea><div class="row"><button class="g" id="mr">🔊 Read it aloud</button></div><p><b>Guided sentences</b> <span class="mut">(tap Use to add one)</span></p><div id="gs"></div></div>
+<div class="card"><button class="b" id="dr">🎴 Draw a scenario card</button><p id="sc" style="font-size:22px;font-weight:600">Tap the button to draw.</p></div>
+<div class="card"><b>Your dialogue needs all four moves</b><div id="ck"></div><p class="mut" id="cn"></p></div>
+<div class="card row"><span class="big" id="tm" style="font-size:44px">2:00</span><button class="b" id="ts">Start</button><button class="g" id="tr">Reset</button></div>
+<div class="card"><b>How you are scored (6 points)</b><p>Invitations &amp; congratulations: 2<br>Content &amp; vocabulary: 2<br>Fluency, manners &amp; delivery: 2</p></div>
+</section>
+
+<section id="chat" hidden>
+<h2>Conversation lab</h2><p class="mut">Choose the reply that fits. Polite and natural wins.</p>
+<div class="row" id="sn"></div><div id="cv" class="card"></div>
+</section>
+<section id="assess" hidden><h2>Assessment</h2><p class="mut">Use after the speaking task. Tap a score for each category.</p><input class="ta" id="nm" placeholder="Student name" aria-label="Student name"><div id="rb"></div><div class="card"><b>Total: <span id="tt"></span></b> · <span id="lv"></span> <button class="g" id="cp">Copy result</button></div></section>
+<section id="extra" hidden><h2>Speaking boosters</h2><p class="mut">Extra activities after the lesson.</p><div id="exl"></div><div class="card"><button class="b" id="rpd">🎭 Draw a role-play card</button><div id="rpc" style="margin-top:8px"></div></div></section>
+<section id="edit" hidden><h2>Edit this template (teacher)</h2><p class="mut">Change any box, then tap Save. It is saved on this device. Use Copy settings to move it to another device.</p><div class="card"><b>Look and feel</b>
+<p>Font <select id="ff" class="ta" style="width:auto"><option value="">System</option><option value="'Trebuchet MS','Segoe UI',sans-serif">Rounded</option><option value="Georgia,'Times New Roman',serif">Serif</option><option value="'Comic Sans MS','Chalkboard SE',cursive">Handwritten</option><option value="'Courier New',monospace">Typewriter</option></select>
+Style <select id="fw" class="ta" style="width:auto"><option value="n">Normal</option><option value="b">Bold</option><option value="i">Italic</option><option value="bi">Bold italic</option></select></p>
+<p>Font size <input id="fz" type="range" min="14" max="30" value="18" style="width:60%" aria-label="Font size"> <span id="fzv">18</span> px</p>
+<p>Background <input id="bgc" type="color" value="#e8eff6" aria-label="Background colour"> <span id="sw" class="row" style="display:inline-flex"></span></p>
+<p>Background image <input id="bgi" type="file" accept="image/*"> <button class="g" id="bgx">Clear</button></p></div>
+<div id="ed"></div><div class="row"><button class="b" id="sv">Save</button><button class="g" id="rst">Reset</button><button class="g" id="cs">Copy settings</button></div><textarea class="ta" id="imp" rows="2" placeholder="Paste settings here, then tap Load" style="margin-top:8px"></textarea><button class="g" id="ld">Load</button></section>
+</main>
+<div id="md" hidden role="dialog" aria-modal="true" aria-label="Mystery box"><div id="mc"></div></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),H=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e},sh=a=>[...a].sort(()=>Math.random()-.5);
+const say=(t,r=.9)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r;speechSynthesis.speak(u)}catch(e){}};
+let pts=0;const star=n=>{pts+=n;$("#pts").textContent="⭐ "+pts};
+const NL={learn:"Learn",words:"Words",sentences:"Sentences",game1:"Game 1",game2:"Game 2",listen:"Listen",chat:"Chat",speak:"Speak",assess:"Assess",extra:"Extra",edit:"Edit"},T=Object.keys(NL);$("#nav").innerHTML=T.map(k=>`<a href="#${k}" data-t="${k}">${NL[k]}</a>`).join("");
+function go(){const t=T.includes(location.hash.slice(1))?location.hash.slice(1):"learn";T.forEach(k=>{$("#"+k).hidden=k!=t;$('[data-t="'+k+'"]').classList.toggle("on",k==t)});scrollTo(0,0)}
+addEventListener("hashchange",go);
+
+// Hero slider
+const W=[[4,"😎","Casual: “Wanna come to my party? It’ll be fun!”"],[8,"🙂","Polite: “Would you like to come to my graduation party?”"],[101,"🎓","Formal: “We would be delighted if you could join us at the ceremony.”"]];
+function ws(){const v=+$("#sl").value,w=W.find(x=>v<x[0]||x[0]==101);$("#wp").textContent=v;$("#wi").textContent=w[1];$("#ws").textContent=w[2]}
+$("#sl").oninput=ws;ws();$("#wsay").onclick=()=>say("Formality level "+$("#wp").textContent+" out of ten. "+$("#ws").textContent);
+
+// Learn
+const DEF={
+v:`invitation|คำเชิญ
+invite|เชิญ
+attend|เข้าร่วม
+ceremony|พิธี
+celebrate|ฉลอง
+celebration|งานฉลอง
+host|เจ้าภาพ
+guest|แขก
+RSVP|โปรดตอบรับ
+venue|สถานที่จัดงาน
+dress code|การแต่งกายตามที่กำหนด
+formal|เป็นทางการ
+casual|ไม่เป็นทางการ
+accept|ตอบรับ
+decline|ปฏิเสธอย่างสุภาพ
+congratulations|ขอแสดงความยินดี
+achievement|ความสำเร็จ
+proud|ภูมิใจ
+well done|ทำได้ดีมาก
+graduation|พิธีสำเร็จการศึกษา
+graduate|สำเร็จการศึกษา
+diploma|ประกาศนียบัตร
+degree|ปริญญา
+gown|ครุย
+cap|หมวกรับปริญญา
+speech|สุนทรพจน์
+farewell|การอำลา
+reunion|งานคืนสู่เหมือน
+anniversary|วันครบรอบ
+scholarship|ทุนการศึกษา`,
+fr:`Invite|Would you like to [come to / join] …? / You’re invited to …
+Accept or decline|I’d love to! / I’m afraid I can’t make it because …
+Congratulate|Congratulations on [noun / -ing]!
+Respond|Thank you. That means a lot to me.
+Graduation|[Name] graduated from [school] and is going to [plan].`,
+sc:`Graduation party|Mai is having a party after her graduation.|Would you like to come to my graduation party on Saturday?|I’d love to! What time does it start?|Congratulations on finishing high school!|Thank you so much. That means a lot to me.|Mai graduated from high school and is going to study nursing.
+Farewell ceremony|The M.6 students are having a farewell ceremony.|You’re invited to our farewell ceremony in the school hall.|I’m afraid I can’t make it because I have an exam that day.|Congratulations on winning the best speech award!|Thank you. I worked really hard on it.|Beam graduated from M.6 and is going to study engineering.
+Friends’ reunion|Old friends plan a get-together before university starts.|We would be delighted if you could join our reunion.|Thank you, I’d be happy to attend.|Congratulations on getting a place at university!|That’s very kind of you. I’m really excited.|Nan graduated last year and is going to study abroad.`,
+g1:`Which invitation is the most formal?|We would be delighted if you could join us.|Wanna come?|Come to my party, ok?
+Congratulations ____ your graduation!|on|for|at
+Which sentence politely declines an invitation?|I’m afraid I can’t make it.|No way!|I don’t want to come.
+RSVP means ____.|please reply|please bring food|please dress up
+Choose the best response to “Congratulations on your award!”|Thank you. That means a lot to me.|It’s nothing. Go away.|You too.
+A ____ is a certificate you receive when you graduate.|diploma|venue|gown
+She graduated ____ high school last year.|from|at|in
+Would you like to ____ my birthday party?|come to|coming|came to
+The place where an event is held is called the ____.|venue|guest|host`,
+g2:`Would you like to come to my graduation party?
+We would be delighted if you could join us.
+I’m afraid I can’t make it on Saturday.
+Congratulations on passing the exam!
+She graduated from high school and is going to study law.
+Thank you so much for your kind words.`,
+pr:`+100|100
+−100|-100
++100|100
+−500|-500
++500|500
+Double score|x2
+Bankrupt|bankrupt`,
+tm:`Team 1
+Team 2
+Team 3
+Team 4`,
+lt:"Hi Mark, this is Anna. I’m calling to invite you to my graduation ceremony on Friday at ten o’clock in the school hall. The dress code is formal. After the ceremony, my family is having a small lunch at a restaurant near the school, and we would love you to join us. Please let me know by Wednesday. I’m going to study biology at a university in Bangkok. Thank you, and congratulations on your scholarship, too!",
+lq:`What is Anna inviting Mark to?|Her graduation ceremony|A wedding|A birthday party
+When is the ceremony?|Friday at ten o’clock|Saturday at noon|Wednesday at ten
+What is the dress code?|Formal|Casual|Sports clothes
+What will happen after the ceremony?|A family lunch at a restaurant|A school trip|An exam
+What is Anna going to study?|Biology|Law|Art`,
+ru:`Invitations & congratulations|Uses polite invitations, responses and congratulations accurately.
+Content & vocabulary|Talks clearly about occasions and graduation plans with a good range of words.
+Fluency, manners & delivery|Speaks smoothly with a suitable formal or casual tone.`,
+rp:`Graduation party invitation|A student invites a teacher to a graduation party.|Student: invite politely and give details|Teacher: accept or decline politely
+Congratulations!|A friend has won an award or passed an exam.|Friend: share the news|Classmate: congratulate and ask questions
+Ceremony MC|Welcome guests at a graduation ceremony.|MC: welcome the guests and introduce the speaker|Speaker: give a short thank-you speech
+Declining politely|You cannot go to a friend’s special event.|Host: invite and give details|Guest: decline politely and give a reason`,
+ex:`Design an invitation (10 minutes)|Create a card with the event, date, time, place, dress code and RSVP.
+Speech in 30 seconds|Give a short graduation speech: thank someone, share a memory and say your plan.
+Formal or casual?|The teacher reads invitations. Students stand up for formal and sit down for casual, then rewrite one in the other style.`};
+let DT={...DEF};try{Object.assign(DT,JSON.parse(localStorage.getItem("m5")||"{}"))}catch(e){}
+if((DT.pr||"").includes("star"))DT.pr=DEF.pr;
+const R=k=>(DT[k]||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>x.split("|").map(y=>y.trim()));
+
+let TM=[],cur=0;
+function teams(){TM=R("tm").map(x=>({n:x[0],s:0}));if(!TM.length)TM=[{n:"Team 1",s:0},{n:"Team 2",s:0}];cur=-1;sb()}
+function sb(){document.querySelectorAll(".sb").forEach(e=>{e.innerHTML="";const r=H("div","row");TM.forEach((t,i)=>{const d=H("div","tm"+(i==cur?" on":""),"<b>"+t.n+"</b><span class='sc'>"+t.s+"</span>"),m=H("button","g","−"),p=H("button","g","+");m.setAttribute("aria-label","Minus 100 for "+t.n);p.setAttribute("aria-label","Plus 100 for "+t.n);m.onclick=()=>{t.s-=100;sb()};p.onclick=()=>{t.s+=100;sb()};d.append(m,p);r.append(d)});const a=H("button","g","＋ Team"),z=H("button","g","Reset scores");a.onclick=()=>{TM.push({n:"Team "+(TM.length+1),s:0});sb()};z.onclick=()=>{TM.forEach(t=>t.s=0);cur=-1;sb()};r.append(a,z);e.append(r)});document.querySelectorAll(".tn").forEach(x=>x.textContent=(TM[cur]||{n:""}).n)}
+function count(el,a,b){let n=0;const iv=setInterval(()=>{n++;el.textContent=Math.round(n>=20?b:a+(b-a)*n/20);if(n>=20)clearInterval(iv)},40)}
+function tbox(_,ti,done){const P=R("pr"),pz=sh(P.length?P:[["+100","100"]]),md=$("#md"),mc=$("#mc"),ctr=x=>x.style.justifyContent="center";md.hidden=false;
+mc.innerHTML="<h2 style='margin:0'>🎁 "+TM[ti].n+" won a mystery box!</h2><p>+100 for the correct answer. Pick a box.</p>";
+const r=H("div","row");ctr(r);[0,1,2].forEach(i=>{const b=H("button","bx","🎁");b.setAttribute("aria-label","Box "+(i+1));b.style.animationDelay=i*.25+"s";b.onclick=()=>{r.remove();ask(i)};r.append(b)});mc.append(r);r.firstChild.focus();
+function ask(i){const q=H("div","","<p style='font-size:22px'>Before you open it: keep it, or give it to another team?</p>"),k=H("div","row"),kb=H("button","b","Keep it"),gb=H("button","g","Give it");ctr(k);kb.onclick=()=>reveal(i,ti,q);gb.onclick=()=>{k.innerHTML="Give it to: ";TM.forEach((t,j)=>{if(j!=ti){const x=H("button","g",t.n);x.onclick=()=>reveal(i,j,q);k.append(x)}})};k.append(kb);if(TM.length>1)k.append(gb);q.append(k);mc.append(q);kb.focus()}
+function reveal(i,j,q){q.remove();const p=pz[i%pz.length],t=TM[j],old=t.s,e=String(p[1]).toLowerCase(),nw=e=="bankrupt"?0:e=="x2"?(old>0?old*2:old):old+(+p[1]||0),bx=H("div","bx","🎁");mc.append(bx);
+setTimeout(()=>{bx.remove();const bad=nw<old,z=H("div","pz",(bad?"💥 ":"🎉 ")+p[0]);z.style.color=bad?"var(--bad)":"var(--ok)";const sc=H("div","pz",old);sc.style.animation="none";
+mc.append(z,H("p",0,"<b>"+t.n+"</b>"+(j!=ti?" (a gift from "+TM[ti].n+")":"")),sc);t.s=nw;sb();count(sc,old,nw);
+const row=H("div","row");ctr(row);TM.forEach((x,n)=>row.append(H("div","tm"+(n==j?" on":""),"<b>"+x.n+"</b><span class='sc'>"+x.s+"</span>")));const c=H("button","b","Continue");c.onclick=()=>{md.hidden=true;done&&done()};mc.append(row,c);c.focus()},900)}}
+function fin2(el,ok,s,n){el.innerHTML='<div class="card"><h2>'+(ok?"Final results":s+" / "+n)+'</h2><div id="rk"></div><button class="b" id="rs">Play again</button></div>';const o=[...TM].sort((a,b)=>b.s-a.s);$("#rk",el).innerHTML=ok?o.map((t,i)=>(i?"":"🏆 ")+"<b>"+t.n+"</b>: "+t.s).join("<br>"):(s>=n-1?"Excellent work!":"Good try. Play again to improve.")}
+
+function pickTeam(host,cb){host.innerHTML="";const w=H("div","","<p><b>Which team got the correct answer?</b></p>"),r=H("div","row");TM.forEach((t,j)=>{const b=H("button","b",t.n);b.onclick=()=>{host.innerHTML="";cb(j)};r.append(b)});const n=H("button","g","No team");n.onclick=()=>{host.innerHTML="";cb(-1)};r.append(n);w.append(r);host.append(w);r.firstChild.focus()}
+function mcq(el,items,team){let i=0,s=0,k=0;(function show(){if(i>=items.length){fin2(el,team,s,items.length);$("#rs",el).onclick=()=>{i=s=k=0;show()};return}
+const q=items[i],t=team?TM[cur]:0;el.innerHTML=`<div class="card"><p class="mut">Question ${i+1} of ${items.length}${team?' · all teams answer':""}</p><p style="font-size:22px"><b>${q[0]}</b></p><div id="o"></div>${team?'<div class="row"><button class="g" id="sa">Show answer</button></div>':''}<p id="f"></p><div id="bx"></div><button class="b" id="n" hidden>Next</button></div>`;sb();
+const nx=()=>{$("#n",el).hidden=false;$("#n",el).focus()},rvT=()=>{[...$("#o",el).children].forEach(y=>{y.disabled=true;if(y.textContent==q[1])y.classList.add("ok")});$("#sa",el).hidden=true;$("#f",el).textContent="✔ The answer is: "+q[1];pickTeam($("#bx",el),j=>{if(j<0){nx();return}TM[j].s+=100;sb();tbox($("#bx",el),j,nx)})};if(team)$("#sa",el).onclick=rvT;
+sh(q.slice(1)).forEach(x=>{const b=H("button","opt",x);b.onclick=()=>{if(team){rvT();return}[...$("#o",el).children].forEach(y=>{y.disabled=true;if(y.textContent==q[1])y.classList.add("ok")});const ok=x==q[1];if(ok){s++;k++;$("#f",el).textContent="✔ Correct!";star(1+(k>2?1:0));nx()}else{k=0;b.classList.add("bad");$("#f",el).textContent="✘ Best answer: "+q[1];nx()}};$("#o",el).append(b)});
+$("#n",el).onclick=()=>{i++;show()}})()}
+
+function game2(el){const S=R("g2").map(x=>x[0]);let i=0,s=0;function show(){if(i>=S.length){fin2(el,1,s,S.length);$("#rs",el).onclick=()=>{i=s=0;show()};return}
+let pool=sh(S[i].split(" ").map((x,k)=>({x,k}))),ans=[];el.innerHTML=`<div class="card"><p class="mut">Sentence ${i+1} of ${S.length} · all teams work it out</p><div class="line" id="a" aria-label="Your sentence"></div><div class="line" id="p" style="border-style:solid"></div><div class="row"><button class="b" id="c">Check</button><button class="g" id="u">Undo</button><button class="g" id="ps">Pass</button></div><p id="m"></p><div id="bx"></div><button class="b" id="nx" hidden>Next</button></div>`;sb();
+const A=$("#a",el),P=$("#p",el),M=$("#m",el),go=()=>{i++;sb();show()};
+function dr(){A.innerHTML=P.innerHTML="";ans.forEach(t=>A.append(H("span","chip",t.x)));pool.forEach(t=>{const b=H("button","chip",t.x);b.onclick=()=>{pool=pool.filter(z=>z!=t);ans.push(t);dr()};P.append(b)})}
+dr();$("#u",el).onclick=()=>{if(ans.length){pool.push(ans.pop());dr()}};$("#ps",el).onclick=go;
+$("#c",el).onclick=()=>{if(pool.length){M.textContent="Use all the words first.";return}if(ans.map(t=>t.x).join(" ")==S[i]){s++;M.textContent="✔ Yes! Now say it aloud.";say(S[i]);$("#c",el).disabled=$("#u",el).disabled=$("#ps",el).disabled=true;pickTeam($("#bx",el),j=>{const nx=()=>{$("#nx",el).hidden=false;$("#nx",el).focus()};if(j<0){nx();return}TM[j].s+=100;sb();tbox($("#bx",el),j,nx)})}else{M.textContent="✘ Not yet. Press Undo and try again, or Pass."}};
+$("#nx",el).onclick=go}show()}
+
+function build(){
+const W=$("#wl");W.innerHTML="";R("v").forEach(([w,t])=>{const b=H("button","chip","🔊 "+w);b.onclick=()=>{say(w);b.textContent=b.dataset.o?"🔊 "+w:"🔊 "+w+" · "+t;b.dataset.o=b.dataset.o?"":1};W.append(b)});
+const F=R("fr"),S=R("sc"),sp=$("#sp");
+function sc(i){sp.innerHTML="";const s=S[i];if(!s)return;const r=H("div","row");S.forEach((x,k)=>{const b=H("button",k==i?"b":"g",x[0]);b.onclick=()=>sc(k);r.append(b)});sp.append(r,H("p","card","<b>Scenario:</b> "+s[1]));F.forEach((f,j)=>{const e=s[j+2]||"",d=H("div","ex"),k=H("button","g","🔊");k.onclick=()=>say(e);d.append(k,H("span",0,'<span class="tag">'+f[0]+'</span> '+f[1]+'<br><b>'+e+'</b>'));sp.append(d)})}sc(0);
+$("#gs").innerHTML="";F.forEach((f,j)=>{const r=H("div","ex"),u=H("button","b","Use"),k=H("button","g","🔊");u.onclick=()=>{const t=$("#my");t.value+=(t.value?"\n":"")+f[1];t.focus()};k.onclick=()=>say((S[0]||[])[j+2]||f[1]);r.append(u,k,H("span",0,f[1]));$("#gs").append(r)});
+teams();mcq($("#g1"),R("g1"),1);game2($("#g2"));
+$("#tx").textContent=DT.lt;mcq($("#lq"),R("lq"));
+$("#exl").innerHTML="";R("ex").forEach(x=>$("#exl").append(H("div","card","<b>"+x[0]+"</b><br>"+(x[1]||""))));
+$("#rpc").innerHTML="";
+const rb=$("#rb"),ru=R("ru"),sc2=ru.map(()=>0);rb.innerHTML="";
+function tot(){const t=sc2.reduce((a,b)=>a+b,0),f=t/(ru.length*2||1);$("#tt").textContent=t+" / "+ru.length*2;$("#lv").textContent=f>=.85?"Excellent":f>=.6?"Good":f>=.35?"Developing":"Keep practising"}
+ru.forEach(([c,d],i)=>{const e=H("div","card","<b>"+c+"</b><p class='mut'>"+(d||"")+"</p>"),r=H("div","row");[0,.5,1,1.5,2].forEach(v=>{const b=H("button","g",v);b.onclick=()=>{sc2[i]=v;[...r.children].forEach(x=>x.className=x==b?"b":"g");tot()};r.append(b)});e.append(r);rb.append(e)});tot();
+}
+$("#rpd").onclick=()=>{const c=sh(R("rp"))[0];if(c)$("#rpc").innerHTML="<p style='font-size:22px'><b>"+c[0]+"</b></p><p>"+c[1]+"</p><p>🅰️ "+(c[2]||"")+"<br>🅱️ "+(c[3]||"")+"</p><p class='mut'>Prepare 1 minute. Perform 2 minutes. Swap roles.</p>"};
+$("#cp").onclick=()=>{try{navigator.clipboard.writeText(($("#nm").value||"Student")+": "+$("#tt").textContent+" ("+$("#lv").textContent+")")}catch(e){}};
+$("#lp").onclick=()=>say(DT.lt);$("#ls").onclick=()=>say(DT.lt,.65);$("#lt").onclick=()=>{$("#tx").hidden=!$("#tx").hidden};
+
+// Teacher editor
+const E=[["v","Words: English | Thai"],["fr","Sentence frames: Tag | frame"],["sc","Scenarios: Title | situation | 5 example sentences (one per frame)"],["g1","Game 1: question | correct | wrong | wrong"],["g2","Game 2: one sentence per line"],["tm","Teams: one name per line"],["pr","Mystery prizes: label | effect (a number, x2, or bankrupt)"],["lt","Listening text"],["lq","Listening questions: question | correct | wrong | wrong"],["ru","Assessment: category | description"],["rp","Role-play cards: title | situation | Role A | Role B"],["ex","Extra activities: name | how to play"]];
+function fill(){$("#ed").innerHTML="";E.forEach(([k,l])=>{const t=H("textarea","ta");t.id="e_"+k;t.rows=k=="lt"?5:6;t.value=DT[k]||"";t.setAttribute("aria-label",l);$("#ed").append(H("p",0,"<b>"+l+"</b>"),t)})}
+fill();
+$("#sv").onclick=()=>{E.forEach(([k])=>DT[k]=$("#e_"+k).value);try{localStorage.setItem("m5",JSON.stringify(DT))}catch(e){}build();location.hash="learn"};
+$("#rst").onclick=()=>{DT={...DEF};try{localStorage.removeItem("m5")}catch(e){}fill();build()};
+$("#cs").onclick=()=>{try{navigator.clipboard.writeText(JSON.stringify(DT))}catch(e){}};
+$("#ld").onclick=()=>{try{DT={...DEF,...JSON.parse($("#imp").value)};localStorage.setItem("m5",JSON.stringify(DT))}catch(e){}fill();build()};
+
+// Speaking
+const C=["Invite a teacher to your graduation ceremony.","Your friend got a place at a university. Congratulate them.","You can’t go to a friend’s party. Decline politely.","Give a short thank-you speech at a graduation party."];
+$("#dr").onclick=()=>{$("#sc").textContent=sh(C)[0]};
+const CK=["Invite or accept (“Would you like to …? / I’d love to.”)","Decline politely (“I’m afraid I can’t make it because …”)","Congratulate (“Congratulations on …!”)","Mention a graduation plan (“She is going to study …”)"];
+CK.forEach(t=>{const l=H("label","ex");l.innerHTML=`<input type="checkbox"> <span>${t}</span>`;l.firstChild.onchange=()=>{const n=document.querySelectorAll("#ck input:checked").length;$("#cn").textContent=n==4?"All four moves ready. Perform it!":n+" of 4 moves";if(n==4)star(3)};$("#ck").append(l)});
+let tl=120,ti=0;const fm=()=>{$("#tm").textContent=Math.floor(tl/60)+":"+String(tl%60).padStart(2,"0")};
+$("#ts").onclick=()=>{if(ti){clearInterval(ti);ti=0;$("#ts").textContent="Start";return}$("#ts").textContent="Pause";ti=setInterval(()=>{tl--;fm();if(tl<=0){clearInterval(ti);ti=0;$("#ts").textContent="Start"}},1000)};
+$("#tr").onclick=()=>{clearInterval(ti);ti=0;tl=120;fm();$("#ts").textContent="Start"};
+
+// Conversation lab
+const D=[["Inviting a friend","scene",
+["A","Hi! I’m having a graduation party on Saturday. Would you like to come?"],["B","I’d love to! What time does it start?","Yes. I come. When party?","No, I don’t like parties."],
+["A","It starts at six o’clock at my house. The dress code is smart casual."],["B","That sounds great. Shall I bring anything?","I bring nothing. Bye.","Where is food?"],
+["A","Just yourself! Please let me know by Thursday."],["B","Of course. I’ll confirm tomorrow. Thank you for inviting me!","Maybe. I don’t know.","You invited me yesterday?"],
+["A","Wonderful. See you there!"]],
+["Congratulations","scene",
+["A","I’ve just got a place at a university in Bangkok!"],["B","Congratulations on getting in! You must be so proud.","Congratulations for you get in!","That is not a big deal."],
+["A","Thank you! I’m going to study engineering."],["B","That’s fantastic. When does the course start?","Engineering is boring.","Why you study it?"],
+["A","In June. But first I have my graduation ceremony next week."],["B","Well done! I’m afraid I can’t come to the ceremony, but I’d love to celebrate with you after.","Well done! I don’t come, I busy.","The ceremony is boring, so I won’t come."],
+["A","That would be great. Thanks for your support!"]]];
+D.forEach((d,i)=>{const b=H("button","g",d[0]);b.onclick=()=>run(i);$("#sn").append(b)});
+function run(n){const cv=$("#cv"),d=D[n].slice(2);let k=0,all=[];cv.innerHTML="";
+function nx(){while(k<d.length&&d[k][0]=="A"){cv.append(H("div","bub",d[k][1]));all.push(d[k][1]);k++}
+if(k>=d.length){const r=H("div","row");const p=H("button","b","🔊 Hear the dialogue"),a=H("button","g","↺ Replay");p.onclick=()=>say(all.join(" "));a.onclick=()=>run(n);r.append(p,a);cv.append(H("p",0,"<b>Done!</b> Practise it with a partner: swap roles."),r);return}
+const q=d[k],w=H("div");sh(q.slice(1)).forEach(t=>{const b=H("button","opt",t);b.onclick=()=>{if(t==q[1]){star(2);w.remove();cv.append(H("div","bub me",t));all.push(t);k++;nx()}else{b.classList.add("bad");b.disabled=true}};w.append(b)});cv.append(w)}nx()}
+$("#up").onchange=e=>{const f=e.target.files[0],p=$("#pv");p.innerHTML="";if(!f)return;const v=f.type.startsWith("video"),m=H(v?"video":"img");m.src=URL.createObjectURL(f);if(v)m.controls=true;else m.alt="Your photo";m.style.cssText="max-width:100%;max-height:340px;border-radius:12px;margin-top:8px";p.append(m)};
+$("#mr").onclick=()=>say($("#my").value||"Write your text first.");
+const LK={ff:"",fw:"n",fz:18,bg:""};let IM="";try{Object.assign(LK,JSON.parse(localStorage.getItem("m6look")||"{}"))}catch(e){}
+function look(){const r=document.documentElement,b=document.body;b.style.fontFamily=LK.ff?LK.ff+",'Noto Sans Thai',Tahoma,sans-serif":"";b.style.fontWeight=LK.fw.includes("b")?"700":"";b.style.fontStyle=LK.fw.includes("i")?"italic":"";$("main").style.zoom=LK.fz/18;$("#fzv").textContent=LK.fz;$("#fz").value=LK.fz;$("#ff").value=LK.ff;$("#fw").value=LK.fw;
+if(LK.bg){const n=parseInt(LK.bg.slice(1),16),dk=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255<.5;r.dataset.theme=dk?"dark":"light";r.style.setProperty("--bg",LK.bg);r.style.setProperty("--card",dk?"color-mix(in srgb,"+LK.bg+" 82%,#fff)":"#fff");$("#bgc").value=LK.bg}else{delete r.dataset.theme;r.style.removeProperty("--bg");r.style.removeProperty("--card")}
+b.style.background=IM?"url("+IM+") center/cover fixed":"";b.classList.toggle("bgimg",!!IM)}
+const sv2=()=>{try{localStorage.setItem("m6look",JSON.stringify(LK))}catch(e){}look()};
+$("#ff").onchange=e=>{LK.ff=e.target.value;sv2()};$("#fw").onchange=e=>{LK.fw=e.target.value;sv2()};$("#fz").oninput=e=>{LK.fz=+e.target.value;sv2()};$("#bgc").oninput=e=>{LK.bg=e.target.value;sv2()};
+["#e8eff6","#fff4d6","#dff5e8","#efe7ff","#ffe3e3","#0c1724"].forEach(c=>{const b=H("button","g","");b.style.cssText="width:34px;height:34px;border-radius:50%;padding:0;background:"+c;b.setAttribute("aria-label","Background "+c);b.onclick=()=>{LK.bg=c;sv2()};$("#sw").append(b)});
+$("#bgi").onchange=e=>{const f=e.target.files[0];if(f){IM=URL.createObjectURL(f);look()}};$("#bgx").onclick=()=>{IM="";look()};
+run(0);build();look();go();
+</script></body></html>
